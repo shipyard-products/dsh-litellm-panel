@@ -6,15 +6,16 @@
   "author": "backtomyfuture",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/backtomyfuture/dsh-litellm-panel.git"
+    "url": "git+https://github.com/shipyard-products/dsh-litellm-panel.git"
   },
   "bugs": {
-    "url": "https://github.com/backtomyfuture/dsh-litellm-panel/issues"
+    "url": "https://github.com/shipyard-products/dsh-litellm-panel/issues"
   },
-  "homepage": "https://github.com/backtomyfuture/dsh-litellm-panel#readme",
+  "homepage": "https://github.com/shipyard-products/dsh-litellm-panel#readme",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=20",
+    "dsh": ">=0.3.0-rc.1 <0.5.0-0"
   },
   "main": "./lib/index.js",
   "exports": {
