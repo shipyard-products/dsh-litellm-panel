@@ -5,7 +5,7 @@ export default [
   { ignores: ['node_modules/', '.amp/'] },
   js.configs.recommended,
   {
-    files: ['**/*.js'],
+    files: ['**/*.{js,mjs}'],
     languageOptions: { sourceType: 'module', globals: globals.node },
   },
   {
