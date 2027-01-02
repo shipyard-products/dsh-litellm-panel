@@ -671,6 +671,7 @@ test('host declares the services it reads', () => {
 test('client registers the sidebar page', () => {
   const registered = []
   const document = {
+    documentElement: { dataset: {}, lang: 'zh-CN' },
     getElementById: () => null,
     createElement: () => ({ id: '', textContent: '' }),
     head: { appendChild() {} },
@@ -701,11 +702,11 @@ test('client registers the sidebar page', () => {
   const code = readFileSync(path.join(root, 'lib', 'client.js'), 'utf8')
   vm.runInNewContext(code, sandbox, { filename: 'client.js' })
   assert.deepEqual(registered.map(spec => spec.key || spec.id), ['litellm-panel', 'litellm-panel'])
-  assert.equal(registered[1].label, 'LiteLLM资源中心')
+  assert.equal(typeof registered[1].label === 'function' ? registered[1].label() : registered[1].label, 'LiteLLM资源中心')
   assert.equal(code.includes('添加 MCP Server'), false)
   assert.equal(code.includes('Git 仓库'), false)
   assert.equal(code.includes('LiteLLM 上的技能'), true)
-  assert.equal(code.includes("['models', '模型']"), true)
+  assert.equal(code.includes("['models', tr('模型', 'Models')]"), true)
   assert.equal(code.includes('未安装'), true)
   assert.equal(code.includes('skill.enabled'), true)
   assert.equal(code.includes('保存钥匙'), false)
